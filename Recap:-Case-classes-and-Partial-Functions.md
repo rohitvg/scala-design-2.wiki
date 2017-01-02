@@ -80,6 +80,11 @@ the type of functions from pairs of strings and JSON data to String. where `JBin
 type JBinding = (String, JSON)
 ```
 
+so we have:
+```scala
+val f: JBinding => String = { case (key, value) => key + ”: ” + value }
+```
+
 ### Functions are Objects
 
 In Scala, every concrete type is the type of some class or trait.
