@@ -79,3 +79,10 @@ or better yet, use `sets`.
 }.toSet
 // Also can convert the books list to a set and use that instead, since the output of for will also be a set instead of a list
 ```
+
+## Generalization of For
+
+As we saw in the last lecture, `for` is an implementation of `map`,`flatMap` and `filter`. 
+
+Besides `lists`, `sequences` and even `collections`,you can use `for` on your own types as well – you
+must only define `map`, `flatMap` and `withFilter` for these types. There are many types for which this is useful: arrays, iterators, databases, XML data, optional values, parsers, etc.
