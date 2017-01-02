@@ -82,7 +82,12 @@ or better yet, use `sets`.
 
 ## Generalization of For
 
-As we saw in the last lecture, `for` is an implementation of `map`,`flatMap` and `filter`. 
+As we saw in the last lecture, `for` is an implementation of `map`,`flatMap` and `filter/withFilter`. 
 
 Besides `lists`, `sequences` and even `collections`,you can use `for` on your own types as well – you
 must only define `map`, `flatMap` and `withFilter` for these types. There are many types for which this is useful: arrays, iterators, databases, XML data, optional values, parsers, etc.
+
+For example, books might not be a list, but a database stored on some server. As long as the client interface to the database defines the methods `map`, `flatMap` and `withFilter`, we can use the for syntax for querying
+the database.
+
+This is the basis of the Scala data base connection frameworks **ScalaQuery** and **Slick**. Similar ideas underly **Microsoft’s LINQ**.
