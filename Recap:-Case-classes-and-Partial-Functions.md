@@ -1,1 +1,51 @@
-Recap: Case classes and Partial Functions
+# Case Classes:
+
+Case classes are Scala’s preferred way to define complex data. Defining a **class** as a **case class** allows decompose it using pattern matching.
+
+### Representing JSON in Scala
+
+Each item in the json can be represented by a case class as below:
+
+```scala
+abstract class JSON
+case class JSeq (elems: List[JSON]) extends JSON  // Array
+case class JObj (bindings: Map[String, JSON]) extends JSON
+case class JNum (num: Double) extends JSON
+case class JStr (str: String) extends JSON
+case class JBool(b: Boolean) extends JSON
+case object JNull extends JSON
+```
+Thus, the json below:
+```json
+{
+    "firstName" : "John",
+    "lastName" : "Smith",
+    "address" : {
+        "streetAddress" : "21 2 nd Street",
+        "state" : "NY",
+        "postalCode": 10021
+    },
+    "phoneNumbers": [
+        {"type" : "home","number ": "212 555 -1234"} ,
+        {"type" : "fax","number ": "646 555 -4567"}
+    ]
+}
+```
+Can be represented as:
+```scala
+Ival data = JObj(Map(
+    "firstName" -> JStr("John"),
+    "lastName" -> JStr("Smith"),
+    "address" -> JObj(Map(
+    "streetAddress" -> JStr("21 2nd Street"),
+    "state" -> JStr("NY"),
+    "postalCode" -> JNum(10021)
+)),
+"phoneNumbers" -> JSeq(List(
+    JObj(Map(
+    "type" -> JStr("home"), "number" -> JStr("212 555-1234")
+)),
+JObj(Map(
+    Str("fax"), "number" -> JStr("646 555-4567")
+)) )) ))
+```
