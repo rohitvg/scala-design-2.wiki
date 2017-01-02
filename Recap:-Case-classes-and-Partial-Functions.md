@@ -119,11 +119,12 @@ new Function1[JBinding, String] {
 # Subclassing functions
 
 One nice aspect of functions being traits is that we can **subclass** the function type.
-For instance, maps are functions from keys to values:
+
+One example is, `Map`s are functions from keys to values:
 ```scala
 trait Map[Key, Value] extends (Key => Value) ...
 ```
-Sequences are functions from Int indices to values:
+Another example is `Sequence`s are functions from Int indices to values:
 ```scala
 trait Seq[Elem] extends Int => Elem
 ```
