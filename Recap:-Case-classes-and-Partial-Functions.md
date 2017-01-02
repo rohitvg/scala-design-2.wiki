@@ -33,7 +33,7 @@ Thus, the json below:
 ```
 Can be represented as:
 ```scala
-Ival data = JObj(Map(
+val data = JObj(Map(
     "firstName" -> JStr("John"),
     "lastName" -> JStr("Smith"),
     "address" -> JObj(Map(
@@ -48,4 +48,20 @@ Ival data = JObj(Map(
 JObj(Map(
     Str("fax"), "number" -> JStr("646 555-4567")
 )) )) ))
+```
+Pattern matching can be done on this i.e. a method that returns the string representation of JSON data:
+```scala
+def show(json: JSON): String = json match {
+    case JSeq(elems) =>
+    "[" + (elems map show mkString ", ") + "]"
+    case JObj(bindings) =>
+    val assocs = bindings map {
+        case (key, value) => "\" + key + "\": " + show(value)
+    }
+    "{" + (assocs mkString ", ") + "}"
+    case JNum(num) => num.toString
+    case JStr(str) => '\"' + str + '\"'
+    case JBool(b) => b.toString
+    case JNull => "null"
+}
 ```
