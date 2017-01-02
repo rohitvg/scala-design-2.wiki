@@ -77,5 +77,5 @@ or better yet, use `sets`.
         if a1 == a2
     } yield a1
 }.toSet
-// Also can convert the books list to a set and use that instead.
+// Also can convert the books list to a set and use that instead, since the output of for will also be a set instead of a list
 ```
