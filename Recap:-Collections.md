@@ -7,7 +7,7 @@ Core Methods:
 * `foldLeft`
 * `foldRight`
 
-**map vs flatMap**
+### map vs flatMap
 
 `map` works by applying a function to each element in the list. `flatMap` works applying a function that returns a sequence for each element in the list, and flattening the results into the original list.
 ```scala
@@ -15,6 +15,10 @@ val list = List(1,2,3,4)
 val one = list.map(x => x*2)                   // List(2, 4, 6, 8)
 val two = list.flatMap(x => Vector(x*2, x*3))  // List(2, 3, 4, 6, 6, 9, 8, 12)
 ```
+
+### filter vs withFilter
+
+`filter` will take the original collection and produce a new collection, but `withFilter` will non-strictly (ie. lazily) pass unfiltered values through to later map/flatMap/withFilter calls, saving a second pass through the (filtered) collection. Hence it will be more efficient when passing through to these subsequent method calls.
 
 ### For expressions
 Simplify combinations of `map`, `flatMap` and `filter`:
