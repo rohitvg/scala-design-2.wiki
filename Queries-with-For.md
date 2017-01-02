@@ -17,15 +17,64 @@ val books: List[Book] = List(
     Book(title = "Programming in Scala",
         authors = List("Odersky, Martin", "Spoon, Lex", "Venners, Bill")))
 ```
-UsageL 
+Usage:
 ```scala
+// find the titles of books whose author’s name is "Bird":
 for (
     b <- books; 
     a <- b.authors 
     if a startsWith "Bird,"
 ) yield b.title
+
+// find all the books which have the word "Program" in the title:
+for (
+    b <- books 
+    if b.title indexOf "Program" >= 0
+) yield b.title
+
+// find the names of all authors who have written at least two books present in the database:
+for {
+    b1 <- books
+    b2 <- books
+    if b1 != b2
+    a1 <- b1.authors
+    a2 <- b2.authors
+    if a1 == a2
+} yield a1
 ```
-To find all the books which have the word "Program" in the title:
+
+### Distinct
+
+In the last example, the output is:
+```
+List(Bloch, Joshua, Bloch, Joshua)
+```
+This is since we flatly write out all authors who have authored atleast 2 books. So each author is added in the output each time he/she is encountered. How can we avoid this?
+
+This can be resolved by using the `distinct` method on the sequence:
+// find the names of all authors who have written at least two books present in the database:
 ```scala
-for (b <- books if b.title indexOf ”Program” >= 0)
-yield b.title
+{
+    for {
+        b1 <- books
+        b2 <- books
+        if b1 != b2
+        a1 <- b1.authors
+        a2 <- b2.authors
+        if a1 == a2
+    } yield a1
+}.distinct
+```
+or better yet, use `sets`.
+{
+    for {
+        b1 <- books
+        b2 <- books
+        if b1 != b2
+        a1 <- b1.authors
+        a2 <- b2.authors
+        if a1 == a2
+    } yield a1
+}.toSet
+// Also can convert the books list to a set and use that instead.
+```
