@@ -95,6 +95,8 @@ where `scala.Function1` is a **trait** and `JBinding` and `String` are its **typ
 
 ### The Function1 Trait
 
+How the pattern matching above works:
+
 Here’s an outline of trait Function1:
 ```scala
 trait Function1[-A, +R] {
@@ -112,4 +114,20 @@ new Function1[JBinding, String] {
         case (key, value) => key + ": " + show(value)
     }
 }
+```
+
+# Subclassing functions
+
+One nice aspect of functions being traits is that we can **subclass** the function type.
+For instance, maps are functions from keys to values:
+```scala
+trait Map[Key, Value] extends (Key => Value) ...
+```
+Sequences are functions from Int indices to values:
+```scala
+trait Seq[Elem] extends Int => Elem
+```
+That’s why for sequence (and array) indexing, we can write:
+```scala
+elems(i)
 ```
