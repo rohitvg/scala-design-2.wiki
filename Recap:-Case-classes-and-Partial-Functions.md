@@ -137,4 +137,16 @@ elems(i)
 
 ### Partial Matches
 
-
+We have seen that a pattern matching block like
+```scala
+{ case "ping" => "pong" }
+```
+can be given type `String => String`.
+```scala
+val f: String => String = { case "ping" => "pong" }
+```
+But the function is not defined on all its domain!
+```scala
+f("pong") // gives a MatchError
+```
+Is there a way to find out whether the function can be applied to a given argument before running it?
