@@ -79,3 +79,16 @@ the type of functions from pairs of strings and JSON data to String. where `JBin
 ```scala
 type JBinding = (String, JSON)
 ```
+
+### Functions are Objects
+
+In Scala, every concrete type is the type of some class or trait.
+The function type is no exception. A type like
+```scala
+JBinding => String
+```
+is just a shorthand for
+```scala
+scala.Function1[JBinding, String]
+```
+where `scala.Function1` is a **trait** and `JBinding` and `String` are its **type arguments**.
