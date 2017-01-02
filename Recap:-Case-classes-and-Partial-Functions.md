@@ -150,3 +150,34 @@ But the function is not defined on all its domain!
 f("pong") // gives a MatchError
 ```
 Is there a way to find out whether the function can be applied to a given argument before running it?
+
+Indeed there is, using **Partial Functions**:
+```scala
+val f: PartialFunction[String, String] = { case ”ping” => ”pong” }
+f.isDefinedAt(”ping”) // true
+f.isDefinedAt(”pong”) // false
+```
+The partial function trait is defined as follows:
+```scala
+trait PartialFunction[-A, +R] extends Function1[-A, +R] {
+    def apply(x: A): R
+    def isDefinedAt(x: A): Boolean
+}
+```
+If the expected type is a PartialFunction, the Scala compiler will expand
+```scala
+{ case ”ping” => ”pong” }
+```
+as follows:
+```scala
+new PartialFunction[String, String] {
+    def apply(x: String) = x match {
+        case ”ping” => ”pong”
+    }
+    
+    def isDefinedAt(x: String) = x match {
+        case ”ping” => true
+        case _ => false
+    }
+}
+```
