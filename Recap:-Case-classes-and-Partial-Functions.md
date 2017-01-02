@@ -67,11 +67,11 @@ def show(json: JSON): String = json match {
 ```
 **Note:** Check how the `map()` function is called on the object called `bindings` so that the pattern-matching takes place on all the objects. This is how you do nested-pattern-matching.
 
-**Question:** In the above function, what’s the type of:
+**Question:** In the above function, what’s the type of the pattern matching block:
 ```scala
 { case (key, value) => key + ”: ” + value }
 ```
-Taken by itself, the expression is not typable i.e. it cannot be given a type. We need to prescribe an expected type. The type expected by map on the last slide is:
+Taken by itself, the expression is **not typable** i.e. it cannot be given a type i.e. it cannot be expressed as `val f: some-type = { case (key, value) => key + ”: ” + value }`. We need to prescribe an expected type. The type expected by map on the last slide is:
 ```scala
 JBinding => String,
 ```
