@@ -128,9 +128,13 @@ Another example is `Sequence`s are functions from Int indices to values:
 ```scala
 trait Seq[Elem] extends Int => Elem
 ```
-That’s why for sequence (and array) indexing, we can write:
+That’s why for sequence (and array) indexing, we can use parenthesis as we use in functions, and write:
 ```scala
 elems(i)
 // as opposed to JAVA where we would have used: 
 // elems[i]
 ```
+
+### Partial Matches
+
+
