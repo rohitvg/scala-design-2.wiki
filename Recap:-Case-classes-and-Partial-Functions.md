@@ -46,7 +46,7 @@ val data = JObj(Map(
     "type" -> JStr("home"), "number" -> JStr("212 555-1234")
 )),
 JObj(Map(
-    Str("fax"), "number" -> JStr("646 555-4567")
+    "type" -> JStr("fax"), "number" -> JStr("646 555-4567")
 )) )) ))
 ```
 Pattern matching can be done on this i.e. a method that returns the string representation of JSON data:
@@ -56,7 +56,7 @@ def show(json: JSON): String = json match {
     "[" + (elems map show mkString ", ") + "]"
     case JObj(bindings) =>
     val assocs = bindings map {
-        case (key, value) => "\" + key + "\": " + show(value)
+        case (key, value) => "\"" + key + "\": " + show(value)
     }
     "{" + (assocs mkString ", ") + "}"
     case JNum(num) => num.toString
