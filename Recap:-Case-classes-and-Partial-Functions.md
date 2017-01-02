@@ -200,3 +200,22 @@ new PartialFunction[String, String] {
     }
 }
 ```
+**Note**: `isDefinedAt` guarantees that partial function gives you only applies to the outermost pattern matching block.
+
+Eg. 
+```scala
+val f1: PartialFunction[List[Int], String] = {
+    case Nil => ”one”
+    case x :: y :: rest => ”two”
+}
+val g: PartialFunction[List[Int], String] = {
+    case Nil => ”one”
+    case x :: rest =>
+        rest match {
+            case Nil => ”two”
+        }
+}
+
+f.isDefinedAt(List(1, 2, 3)) // true
+g.isDefinedAt(List(1, 2, 3)) // true - but gives an error when the function is actually executed as the inner case Nil does not match the element and there is no other case that defines the integer elements.
+```
