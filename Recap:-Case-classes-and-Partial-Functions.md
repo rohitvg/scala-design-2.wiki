@@ -131,4 +131,6 @@ trait Seq[Elem] extends Int => Elem
 That’s why for sequence (and array) indexing, we can write:
 ```scala
 elems(i)
+// as opposed to JAVA where we would have used: 
+// elems[i]
 ```
