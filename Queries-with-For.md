@@ -66,6 +66,7 @@ This can be resolved by using the `distinct` method on the sequence:
 }.distinct
 ```
 or better yet, use `sets`.
+```scala
 {
     for {
         b1 <- books
