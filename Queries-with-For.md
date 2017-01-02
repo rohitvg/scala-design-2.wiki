@@ -47,7 +47,7 @@ for {
 
 In the last example, the output is:
 ```
-List(Bloch, Joshua, Bloch, Joshua)
+> List(Bloch, Joshua, Bloch, Joshua)
 ```
 This is since we flatly write out all authors who have authored atleast 2 books. So each author is added in the output each time he/she is encountered. How can we avoid this?
 
