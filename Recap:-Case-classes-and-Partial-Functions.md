@@ -94,6 +94,7 @@ scala.Function1[JBinding, String]
 where `scala.Function1` is a **trait** and `JBinding` and `String` are its **type arguments**.
 
 ### The Function1 Trait
+
 Here’s an outline of trait Function1:
 ```scala
 trait Function1[-A, +R] {
