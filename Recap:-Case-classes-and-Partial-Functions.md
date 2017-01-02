@@ -152,16 +152,31 @@ val f: String => String = { case "ping" => "pong" }
 ```
 But the function is not defined on all its domain!
 ```scala
-f("pong") // gives a MatchError
+f("abc") // "abc" or any other string gives a MatchError
 ```
 Is there a way to find out whether the function can be applied to a given argument before running it?
 
 Indeed there is, using **Partial Functions**:
 ```scala
-val f: PartialFunction[String, String] = { case ”ping” => ”pong” }
-f.isDefinedAt(”ping”) // true
-f.isDefinedAt(”pong”) // false
+val f: PartialFunction[String, String] = { case "ping" => "pong" }
+f.isDefinedAt("ping") // true
+f.isDefinedAt("abc") // false
 ```
+So basically we can call the `isDefinedAt` function of the partial function to check if the partal function itself can or cannot be applied to an argument.
+
+A partial function is a function that is valid for only a subset of values of those types you might pass in to it. For example:
+```scala
+val root: PartialFunction[Double,Double] = {
+  case d if (d >= 0) => math.sqrt(d)
+}
+
+scala> root.isDefinedAt(-1)
+res0: Boolean = false
+
+scala> root(3)
+res1: Double = 1.7320508075688772
+```
+
 The partial function trait is defined as follows:
 ```scala
 trait PartialFunction[-A, +R] extends Function1[-A, +R] {
@@ -171,7 +186,7 @@ trait PartialFunction[-A, +R] extends Function1[-A, +R] {
 ```
 If the expected type is a PartialFunction, the Scala compiler will expand
 ```scala
-{ case ”ping” => ”pong” }
+{ case "ping" => "pong" }
 ```
 as follows:
 ```scala
@@ -179,7 +194,6 @@ new PartialFunction[String, String] {
     def apply(x: String) = x match {
         case ”ping” => ”pong”
     }
-    
     def isDefinedAt(x: String) = x match {
         case ”ping” => true
         case _ => false
