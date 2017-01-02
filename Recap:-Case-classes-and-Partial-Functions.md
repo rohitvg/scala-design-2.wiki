@@ -65,3 +65,4 @@ def show(json: JSON): String = json match {
     case JNull => "null"
 }
 ```
+**Note:** Check how the `map()` function is called on the object called `bindings` so that the pattern-matching takes place on all the objects. This is how you do nested-pattern-matching.
