@@ -92,3 +92,23 @@ is just a shorthand for
 scala.Function1[JBinding, String]
 ```
 where `scala.Function1` is a **trait** and `JBinding` and `String` are its **type arguments**.
+
+### The Function1 Trait
+Here’s an outline of trait Function1:
+```scala
+trait Function1[-A, +R] {
+    def apply(x: A): R
+}
+```
+The pattern matching block
+```scala
+{ case (key, value) => key + ": " + value }
+```
+expands to the Function1 instance
+```scala
+new Function1[JBinding, String] {
+    def apply(x: JBinding) = x match {
+        case (key, value) => key + ": " + show(value)
+    }
+}
+```
