@@ -126,17 +126,17 @@ def test[T](g: Generator[T], numTimes: Int = 100)
 
 // Usage:
 test(pairs(lists, lists)) {
-    case (xs, ys) => (xs ++ ys).length > xs.length
+    case (xs, ys) => (xs ++ ys).length > xs.length // passes for non-empty lists, fails if one list is empty
 }
 ```
 
 ## ScalaCheck tool
-
+The idea of these random generators and random tests is used in the **ScalaCheck** tool. ScalaCheck is a library written in Scala and used for automated property-based testing of Scala or Java programs.
+ 
 Shift in viewpoint: Instead of writing tests, write **properties** that are assumed to hold.
-This idea is implemented in the **ScalaCheck** tool:
 ```scala
 forAll { (l1: List[Int], l2: List[Int]) =>
-l1.size + l2.size == (l1 ++ l2).size
+    l1.size + l2.size == (l1 ++ l2).size
 }
 ```
 It can be used either stand-alone or as part of ScalaTest. See ScalaCheck tutorial on the course page.
