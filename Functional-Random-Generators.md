@@ -86,3 +86,5 @@ def oneOf[T](xs: T*): Generator[T] = {
 }
 // usage oneOf("Red","Green","Yellow")
 ```
+
+### List Generator
