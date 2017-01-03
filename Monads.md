@@ -65,5 +65,10 @@ unit(x) flatMap f == f(x)
 m flatMap unit == m
 ```
 
-## Checking Monad Laws
+### Try
 
+`Try` is similar to `Option`. Where `Option` can have a value of `something` or `none`, `Try` can have a value of `Success` or `Failure`. It uses Java `try` in its implementation.
+
+Whereas `Option` is a monad, `Try` is not since the left unit law fails.
+
+**Bullet-proof principle:** An expression composed from `Try`, `map`, `flatMap` will never throw a non-fatal exception.
