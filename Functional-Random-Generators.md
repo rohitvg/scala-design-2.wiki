@@ -56,4 +56,17 @@ def pairs[T, U](t: Generator[T], u: Generator[U]) = for {
     y <- u
 } yield (x, y)
 ```
-Thus we will need to implement `map`, `flatMap` and `withFilter` for this.
+Here the `for` used in booleans expands to use a `map` and the `for` used in the pairs expands to use a `flatMap`. Hence we will need to implement `map` and `flatMap` for this:
+
+```scala
+trait Generator[+T] {
+    self => // an alias for ”this”.
+    def generate: T
+    def map[S](f: T => S): Generator[S] = new Generator[S] {
+        def generate = f(self.generate) // this.generate would have called the generate defined on this line itself. Hence we call self.generate to invoke the one defined on the line above
+    }
+    def flatMap[S](f: T => Generator[S]): Generator[S] = new Generator[S] {
+        def generate = f(self.generate).generate
+    }
+}
+```
