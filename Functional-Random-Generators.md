@@ -88,3 +88,20 @@ def oneOf[T](xs: T*): Generator[T] = {
 ```
 
 ### List Generator
+
+A list is either an empty list or a non-empty list.
+
+```scala
+def lists: Generator[List[Int]] = for {
+    isEmpty <- booleans
+    list <- if (isEmpty) emptyLists else nonEmptyLists
+} yield list
+
+def emptyLists = single(Nil)
+
+def nonEmptyLists = for {
+    head <- integers
+    tail <- lists
+} yield head :: tail
+```
+
