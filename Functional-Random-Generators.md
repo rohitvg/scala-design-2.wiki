@@ -45,7 +45,7 @@ val pairs = new Generator[(Int, Int)] {
 
 ### Streamlining
 
-Can we avoid the `new Generator[...]` boilerplate?
+Can we avoid the `new Generator[...]` boilerplate? Yes we can, using the `for` expression.
 
 Ideally we want to write:
 ```scala
@@ -87,10 +87,7 @@ def oneOf[T](xs: T*): Generator[T] = {
 // usage oneOf("Red","Green","Yellow")
 ```
 
-### List Generator
-
-A list is either an empty list or a non-empty list.
-
+List Generator: generates an empty list or a non-empty list.
 ```scala
 def lists: Generator[List[Int]] = for {
     isEmpty <- booleans
@@ -105,3 +102,41 @@ def nonEmptyLists = for {
 } yield head :: tail
 ```
 
+## Application: Random Testing
+
+You know about units tests:
+* Come up with some some test inputs to program functions and a postcondition.
+* The postcondition is a property of the expected result.
+* Verify that the program satisfies the postcondition.
+
+**Question:** Can we do without the test inputs?
+Yes, by generating random test inputs.
+
+### Random Test Function
+Using generators, we can write a random test function:
+```scala
+def test[T](g: Generator[T], numTimes: Int = 100)
+    (test: T => Boolean): Unit = {
+        for (i <- 0 until numTimes) {
+            val value = g.generate
+            assert(test(value), ”test failed for ”+value)
+        }
+        println(”passed ”+numTimes+” tests”)
+    }
+
+// Usage:
+test(pairs(lists, lists)) {
+    case (xs, ys) => (xs ++ ys).length > xs.length
+}
+```
+
+## ScalaCheck tool
+
+Shift in viewpoint: Instead of writing tests, write **properties** that are assumed to hold.
+This idea is implemented in the **ScalaCheck** tool:
+```scala
+forAll { (l1: List[Int], l2: List[Int]) =>
+l1.size + l2.size == (l1 ++ l2).size
+}
+```
+It can be used either stand-alone or as part of ScalaTest. See ScalaCheck tutorial on the course page.
