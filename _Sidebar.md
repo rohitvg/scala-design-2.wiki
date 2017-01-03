@@ -4,3 +4,4 @@
 * [Recap: Collections](https://github.com/rohitvg/scala-design-2/wiki/Recap:-Collections)
 * [Queries with For](https://github.com/rohitvg/scala-design-2/wiki/Queries-with-For)
 * [Functional random generators](https://github.com/rohitvg/scala-design-2/wiki/Functional-Random-Generators)
+* [Monads](https://github.com/rohitvg/scala-design-2/wiki/Monads)
