@@ -225,7 +225,18 @@ def compute(maybefoo: Option[Foo]): Option[Int] = {
     }
 }
 ```
-This can be further simplified using a `for` expression which internally uses the `map` and `flatMap` functions to provide syntactic sugar. We use a `List` which is by default a monad in scala.
+This can be further simplified using a `for` expression which internally uses the `map` and `flatMap` functions to provide syntactic sugar:
+```scala
+def computeAll(maybefoo: Option[Foo]): Option[Int] = { 
+    for {
+         foo <- maybefoo
+         bar <- foo.bar
+         baz <- bar.baz
+     } yield baz.compute
+}
+```
+
+We can also use a `List` instead of an `Option` above, which is by default a monad in scala.
 ```scala
 class Foo {
     def bars : List[Bar]
