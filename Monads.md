@@ -15,7 +15,8 @@ fruits.flatMap(_.toUpperCase)         // List(A, P, P, L, E, B, A, N, A, N, A, O
 
 ## Monads
 
-Some reading: http://debasishg.blogspot.com/2008/03/monads-another-way-to-abstract.html
+Some reading: http://debasishg.blogspot.com/2008/03/monads-another-way-to-abstract.html.
+Simply put, Monad is a concept, an abstract interface if you will, that simply defines a way of composing data.
 
 Data structures with `map` and `flatMap` seem to be quite common. In fact there’s a name that describes this class of a data structures together with some algebraic laws that they should have. They are called **monads**.
 
