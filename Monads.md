@@ -261,3 +261,4 @@ def computeAll(foos: List[Foo]): List[Int] = {
 Some reading: 
 * http://debasishg.blogspot.com/2008/03/monads-another-way-to-abstract.html.
 * https://www.youtube.com/watch?v=Mw_Jnn_Y5iA
+* https://medium.com/@sinisalouc/demystifying-the-monad-in-scala-cc716bb6f534#.f2vb9z77w
