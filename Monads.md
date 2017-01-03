@@ -35,11 +35,11 @@ To qualify as a monad, a type has to satisfy three laws:
 ```scala
 m flatMap f flatMap g == m flatMap (x => f(x) flatMap g)
 ```
-2. Left unit
+2. Left unit:
 ```scala
 unit(x) flatMap f == f(x)
 ```
-3. Right unit
+3. Right unit:
 ```scala
 m flatMap unit == m
 ```
