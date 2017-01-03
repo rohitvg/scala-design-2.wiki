@@ -85,7 +85,7 @@ The three monad laws give useful guidance in the design of library APIs
 
 Monad is a concept or a design pattern, that simply defines a way of composing data. It is commonly used in functional programming languages. The motivation is to declutter code.
 
-Consider tha Java code:
+Consider tha Java code where we have 3 classes. `Foo` embeds `Bar` which embeds `Baz` which embeds the `compute` method. The bottleneck here is any of these embedded instances can be `null`, so a typical way we would cope with this with multiple null checks. And note that since we are returning a `null` the return type cannot be `int` and has to be `Integer`.
 ```java
 public class Foo {
     public Bar getBar();
@@ -96,9 +96,7 @@ public class Bar {
 public class Baz {
     public int compute();
 }
-```
-Here we see that we have 3 classes. Foo embeds Bar which embeds Baz which embeds the compute method. The bottleneck here is any of these embedded instances can be `null`, so below is a typical way we would cope with this with multiple null checks. And note that since we are returning a `null` the return type cannot be `int` and has to be `Integer`.
-```java
+
 public Integer compute(Foo foo) {
     if (foo != null) {
         Bar bar = foo.getBar()
@@ -116,7 +114,7 @@ public Integer compute(Foo foo) {
         return null
 }
 ```
-The same can be written in scala as below:
+The same code can be written in Scala as below:
 ```scala
 class Foo {
     def bar : Bar
@@ -145,5 +143,13 @@ def compute(Foo foo): Int = {
        null
 }
 ```
+As you can see, it is not better than the Java code. This is where we want to use **Monads** to declutter the code.
+
+
+
+
+
 
 Some reading: http://debasishg.blogspot.com/2008/03/monads-another-way-to-abstract.html.
+
+https://www.youtube.com/watch?v=Mw_Jnn_Y5iA
