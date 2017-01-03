@@ -247,6 +247,6 @@ def computeAll(foos: List[Foo]): List[Int] = {
 ```
 
 
-Some reading: http://debasishg.blogspot.com/2008/03/monads-another-way-to-abstract.html.
-
-https://www.youtube.com/watch?v=Mw_Jnn_Y5iA
+Some reading: 
+* http://debasishg.blogspot.com/2008/03/monads-another-way-to-abstract.html.
+* https://www.youtube.com/watch?v=Mw_Jnn_Y5iA
