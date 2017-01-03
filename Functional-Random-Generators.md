@@ -51,4 +51,4 @@ def pairs[T, U](t: Generator[T], u: Generator[U]) = for {
     y <- u
 } yield (x, y)
 ```
-
+Thus we will need to implement `map`, `flatMap` and `withFilter` for this.
