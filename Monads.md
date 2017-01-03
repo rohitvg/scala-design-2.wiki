@@ -1,3 +1,20 @@
+### Recap: flatMap
+
+flatMap is a combinator that **combines mapping and flattening**. flatMap takes a function that works on the nested lists and then concatenates the results back together.
+```scala
+// Example 1
+val nestedNumbers = List(List(1, 2), List(3, 4))
+nestedNumbers.flatMap(x => x.map(_ * 2)) //Output: List(2, 4, 6, 8)
+
+// Example 2
+val fruits = Seq("apple", "banana", "orange")
+fruits.map(_.toUpperCase)             // List(APPLE, BANANA, ORANGE)
+fruits.map(_.toUpperCase).flatten     // List(A, P, P, L, E, B, A, N, A, N, A, O, R, A, N, G, E)
+fruits.flatMap(_.toUpperCase)         // List(A, P, P, L, E, B, A, N, A, N, A, O, R, A, N, G, E)
+```
+
+## Monads
+
 Data structures with `map` and `flatMap` seem to be quite common. In fact there’s a name that describes this class of a data structures together with some algebraic laws that they should have. They are called **monads**.
 
 A monad `M` is a parametric type `M[T]` with two operations, `flatMap` and `unit`, that have to satisfy some laws.
