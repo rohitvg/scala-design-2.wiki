@@ -145,7 +145,49 @@ def compute(Foo foo): Int = {
 ```
 As you can see, it is not better than the Java code. This is where we want to use **Monads** to declutter the code.
 
+Hence we define a `Monad`: 
+```scala
+trait Monad[A] {
+    def map[B](f: A => B): Monad[B]
+    def flatMap[B](f: A => Monad[B]): Monad[B]
+}
+```
+This trait provides a standard way of composing and sequencing operations on some contained values.
+* `map`: applies a regular function to the contained values
+* `flatMap`: applies a _"monadic"_ function to the contained values
 
+Now we define the `option` Monad (differs from the `scala.Option` type, but works similarly)
+
+```scala
+trait Option[A] 
+
+case class Some[A](a: A) extends Option[A]
+case class None[A] extends Option[A]
+```
+Now we define the `map` and `flatMap` to make type `Option` into a Monad:
+```scala
+trait Option[A] {
+    def map[B](f: A => B): Option[B]
+    def flatMap[B](f: A => Option[B]): Option[B]
+}
+
+case class Some[A](a: A) extends Option[A] {
+    def map[B](f: A => B): Option[B] = {
+        Some[f(a)]
+    }
+    def flatMap[B](f: A => Option[B]): Option[B] = {
+        f(a)
+    }
+}
+case class None[A] extends Option[A] = {
+    def map[B](f: A => B): Option[B] = {
+        None
+    }
+    def flatMap[B](f: A => Option[B]): Option[B] = {
+        None
+    }
+}
+```
 
 
 
