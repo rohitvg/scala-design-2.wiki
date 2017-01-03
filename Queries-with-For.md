@@ -90,4 +90,6 @@ must only define `map`, `flatMap` and `withFilter` for these types. There are ma
 For example, books might not be a list, but a database stored on some server. As long as the client interface to the database defines the methods `map`, `flatMap` and `withFilter`, we can use the for syntax for querying
 the database.
 
+In the next lectures we will see how these 3 functions can be defined for: `Generator`, `Option`, `try`, which allows us to use `for` expressions on them.
+
 This is the basis of the Scala data base connection frameworks **ScalaQuery** and **Slick**. Similar ideas underly **Microsoft’s LINQ**.
