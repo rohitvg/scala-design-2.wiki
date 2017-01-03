@@ -72,3 +72,13 @@ m flatMap unit == m
 Whereas `Option` is a monad, `Try` is not since the left unit law fails.
 
 **Bullet-proof principle:** An expression composed from `Try`, `map`, `flatMap` will never throw a non-fatal exception.
+
+## Conclusion:
+
+We have seen that for-expressions are useful not only for collections. Many other types also define `map`, `flatMap`, and `withFilter` operations and with them for-expressions.
+
+Examples: `Generator`, `Option`, `Try`.
+
+Many types that define `flatMaps` are Monads. If they also define `withFilter`, then they are called **Monads with Zero**.
+
+The three monad laws give useful guidance in the design of library APIs
