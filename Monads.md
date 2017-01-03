@@ -15,9 +15,6 @@ fruits.flatMap(_.toUpperCase)         // List(A, P, P, L, E, B, A, N, A, N, A, O
 
 ## Monads
 
-Some reading: http://debasishg.blogspot.com/2008/03/monads-another-way-to-abstract.html.
-Simply put, Monad is a concept, an abstract interface if you will, that simply defines a way of composing data.
-
 Data structures with `map` and `flatMap` seem to be quite common. In fact there’s a name that describes this class of a data structures together with some algebraic laws that they should have. They are called **monads**.
 
 A monad `M` is a parametric type `M[T]` with two operations, `flatMap` and `unit`, that have to satisfy some laws.
@@ -82,3 +79,71 @@ Examples: `Generator`, `Option`, `Try`.
 Many types that define `flatMaps` are Monads. If they also define `withFilter`, then they are called **Monads with Zero**.
 
 The three monad laws give useful guidance in the design of library APIs
+
+## Understanding
+
+
+Monad is a concept or a design pattern, that simply defines a way of composing data. It is commonly used in functional programming languages. The motivation is to declutter code.
+
+Consider tha Java code:
+```java
+public class Foo {
+    public Bar getBar();
+}
+public class Bar {
+    public Baz getBaz();
+}
+public class Baz {
+    public int compute();
+}
+```
+Here we see that we have 3 classes. Foo embeds Bar which embeds Baz which embeds the compute method. The bottleneck here is any of these embedded instances can be `null`, so below is a typical way we would cope with this with multiple null checks. And note that since we are returning a `null` the return type cannot be `int` and has to be `Integer`.
+```java
+public Integer compute(Foo foo) {
+    if (foo != null) {
+        Bar bar = foo.getBar()
+        if (bar != null) {
+            Bar baz = bar.getBaz()
+            if (baz != null) {
+                return baz.compute
+            } else {
+                return null
+            }
+        } else 
+            return null;
+        }
+    } else 
+        return null
+}
+```
+The same can be written in scala as below:
+```scala
+class Foo {
+    def bar : Bar
+}
+class Bar {
+    def baz : Baz
+}
+class Foo {
+    def compute : Int
+}
+
+def compute(Foo foo): Int = {
+    if (foo != null) {
+        val bar = foo.bar
+        if (bar != null) {
+            val baz = bar.baz
+            if (baz != null) {
+                baz.compute
+            } else {
+                null
+            }
+        } else 
+            null;
+        }
+    } else 
+       null
+}
+```
+
+Some reading: http://debasishg.blogspot.com/2008/03/monads-another-way-to-abstract.html.
