@@ -1,6 +1,11 @@
 ### Recap: flatMap
 
 flatMap is a combinator that **combines mapping and flattening**. flatMap takes a function that works on the nested lists and then concatenates the results back together.
+```
+         map with A => M[B]                   flatten
+M[A]  -------------------------->  M[M[B]]  -----------> M[B]
+```
+Examples:
 ```scala
 // Example 1
 val nestedNumbers = List(List(1, 2), List(3, 4))
