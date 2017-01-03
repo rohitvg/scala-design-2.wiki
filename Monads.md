@@ -24,7 +24,8 @@ Examples:
 `map` can be defined for every monad as a combination of `flatMap` and `unit`:
 ```scala
 m map f == m flatMap (x => unit(f(x)))
-        == m flatMap (f andThen unit)
+// OR
+m map f == m flatMap (f andThen unit)
 ```
 
 ## Monad Laws
