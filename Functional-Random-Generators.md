@@ -49,7 +49,8 @@ Can we avoid the `new Generator[...]` boilerplate?
 
 Ideally we want to write:
 ```scala
-val booleans = for (x <- integers) yield x > 0
+val booleans = for (x <- integers) yield x > 0 // integers is as defined above
+
 def pairs[T, U](t: Generator[T], u: Generator[U]) = for {
     x <- t
     y <- u
