@@ -1,3 +1,7 @@
+In the last lecture, we saw that besides `lists`, `sequences` and even `collections`, you can use `for` on your own types as well – you must only define `map`, `flatMap` and `withFilter` for these types.
+
+Here we will see an example.
+
 ## Random Values
 
 You know about random numbers:
