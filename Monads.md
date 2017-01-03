@@ -126,7 +126,7 @@ class Foo {
     def compute : Int
 }
 
-def compute(Foo foo): Int = {
+def compute(foo: Foo): Int = {
     if (foo != null) {
         val bar = foo.bar
         if (bar != null) {
@@ -188,8 +188,63 @@ case class None[A] extends Option[A] = {
     }
 }
 ```
+So going back to the initial cluttered example, 
+```scala
+class Foo {
+    def bar : Option[Bar]
+}
+class Bar {
+    def baz : Option[Baz]
+}
+class Foo {
+    def compute : Int
+}
 
+def computeBaz(baz: Baz): Int = {
+    baz.compute
+}
+def computeBar(bar: Bar): Option[Int] = {
+    bar.baz.map{ computeBaz } 
+}
+def computeFoo(foo: Foo): Option[Int] = {
+    foo.bar.flatMap{ computeBar }     
+}
+def compute(maybefoo: Option[Foo]): Option[Int] = {
+    maybefoo.flatMap{ computeFoo }
+}
+```
+This still looks very cluttered. This can be further simpliefied as: 
+```scala
+def compute(maybefoo: Option[Foo]): Option[Int] = { 
+    maybefoo.flatMap { foo => 
+        foo.bar.flatMat { bar =>
+            bar.baz.map { baz =>
+                baz.compute
+            }
+        }
+    }
+}
+```
+This can be further simplified using a `for` expression which internally uses the `map` and `flatMap` functions to provide syntactic sugar. We use a `List` which is by default a monad in scala.
+```scala
+class Foo {
+    def bars : List[Bar]
+}
+class Bar {
+    def bazs : List[Baz]
+}
+class Foo {
+    def compute : List[Int]
+}
 
+def computeAll(foos: List[Foo]): List[Int] = { 
+    for {
+         foo <- foos
+         bar <- foo.bars
+         baz <- bar.bazs
+     } yield baz.compute
+}
+```
 
 
 Some reading: http://debasishg.blogspot.com/2008/03/monads-another-way-to-abstract.html.
