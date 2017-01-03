@@ -70,3 +70,19 @@ trait Generator[+T] {
     }
 }
 ```
+
+More examples:
+```scala
+def single[T](x: T): Generator[T] = new Generator[T] {
+    def generate = x
+}
+
+def choose(lo: Int, hi: Int): Generator[Int] = {
+    for (x <- integers) yield lo + x % (hi - lo)
+}
+
+def oneOf[T](xs: T*): Generator[T] = {
+    for (idx <- choose(0, xs.length)) yield xs(idx)
+}
+// usage oneOf("Red","Green","Yellow")
+```
