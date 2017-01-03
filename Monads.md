@@ -18,3 +18,31 @@ Examples:
 * `Generator` is a monad with `unit(x) = single(x)`
 
 `flatMap` is an operation on each of these types, whereas `unit` in Scala is different for each monad.
+
+### Maps and Monads
+
+`map` can be defined for every monad as a combination of `flatMap` and `unit`:
+```scala
+m map f == m flatMap (x => unit(f(x)))
+        == m flatMap (f andThen unit)
+```
+
+## Monad Laws
+
+To qualify as a monad, a type has to satisfy three laws:
+
+1. Associativity:
+```scala
+m flatMap f flatMap g == m flatMap (x => f(x) flatMap g)
+```
+2. Left unit
+```scala
+unit(x) flatMap f == f(x)
+```
+3. Right unit
+```scala
+m flatMap unit == m
+```
+
+## Checking Monad Laws
+
