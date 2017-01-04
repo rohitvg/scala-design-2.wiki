@@ -8,6 +8,7 @@ We have a faucet, a sink, and no. of unmarked glasses of different sizes. We wan
 
 ### States and Moves
 
+We have `n` no. of glasses. 
 * Glass: glass number (from 0 to n-1): `Int`
 * State: amount of water in a glass: `Vector[Int]` of size `n`. (one entry per glass) 
 * Moves: 
