@@ -41,4 +41,11 @@ what gets printed as a side effect of evaluating `expr`?
 
 Finally: `xzyz`
 
+### Lazy vals and Streams
+
+In the implementation of `Stream` in Scala, the `tail` is implemented as a `lazy val` so that it is evaluated once when it is referenced, and then re-used everytime it is referenced again.
+
+
+
+
 
