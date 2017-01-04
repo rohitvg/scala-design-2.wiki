@@ -8,4 +8,4 @@
 
 **Week 2**
 
-* []()
+* [Streams](https://github.com/rohitvg/scala-design-2/wiki/Streams)
