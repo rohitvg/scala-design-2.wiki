@@ -34,7 +34,9 @@ Stream(1, 2, 3)       // Output: Stream[Int] = Stream(1, ?) // Note that the tai
 ```
 As seen above, at any given time only 1 element of the stream is generated. The rest is generated *"on demand"*. If the 2nd element is required, only that will be generated and the 3rd element will be a ?. And so on. This is unlike the case of `List` where all the elements are generated at once.
 
-The second parameter i.e. the tail in the stream construction is a **by name** parameter, as ooposed to the tail in the list which is **by value**.
+The second parameter i.e. the tail in the stream construction is a **by name** parameter, as opposed to the tail in the list which is **by value**.
+
+> Printing a stream shows only the first element. So to see the whole stream, you have to print it as a list (while debugging, etc)
 
 ### Stream methods
 
