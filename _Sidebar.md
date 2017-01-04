@@ -5,3 +5,7 @@
 * [Queries with For](https://github.com/rohitvg/scala-design-2/wiki/Queries-with-For)
 * [Functional random generators](https://github.com/rohitvg/scala-design-2/wiki/Functional-Random-Generators)
 * [Monads](https://github.com/rohitvg/scala-design-2/wiki/Monads)
+
+**Week 2**
+
+* []()
