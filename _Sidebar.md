@@ -9,3 +9,5 @@
 **Week 2**
 
 * [Streams](https://github.com/rohitvg/scala-design-2/wiki/Streams)
+* [Lazy Evaluation](https://github.com/rohitvg/scala-design-2/wiki/Lazy-Evaluation)
+* [Computing with Infinite Sequences](https://github.com/rohitvg/scala-design-2/wiki/Computing-with-Infinite-Sequences)
