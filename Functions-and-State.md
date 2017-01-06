@@ -1,0 +1,3 @@
+So far, we have worked with immutable data structures i.e. functional programming and our programs have been side effect free.
+
+Therefore, the concept of **"time"** wasn’t important. For all programs that terminate, any sequence of actions would have given the **same results**. This was also reflected in the [substitution model of computation](https://github.com/rohitvg/scala-principles-1/wiki/Substition%20Model%20(CBV,%20CBN)%20and%20Tail%20Recursion).
