@@ -43,4 +43,13 @@ translates to:
 ```scala
 (1 until 3) foreach (i => "abc" foreach (j => println(i + " " + j)))
 ```
+output:
+```scala
+1a
+1b
+1c
+2a
+2b
+2c
+```
 
