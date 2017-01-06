@@ -15,7 +15,7 @@
 
 **Week 3**
 
-* [Functions and State](https://github.com/rohitvg/scala-design-2/wiki/Functions-and-State)
+* [Functions and State: Variables](https://github.com/rohitvg/scala-design-2/wiki/Functions-and-State)
 * [Identity and Change](https://github.com/rohitvg/scala-design-2/wiki/Identity-and-Change)
 * [Loops](https://github.com/rohitvg/scala-design-2/wiki/Loops)
 * [Extended Example: Discrete Event Simulation](https://github.com/rohitvg/scala-design-2/wiki/Extended-Example:-Discrete-Event-Simulation)
