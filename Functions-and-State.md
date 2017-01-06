@@ -107,4 +107,4 @@ This does not have any `var`, but it is still **stateful** since it depends in t
 
 ***
 
-> Here we are transitioning from **pure functional programming** to **[imperative programming](https://github.com/rohitvg/scala-principles-1/wiki/Programming-Paradigms-and-Introduction#imperative-programming)**
+> Here we are transitioning from **pure functional programming** to **combination of functional and [imperative programming](https://github.com/rohitvg/scala-principles-1/wiki/Programming-Paradigms-and-Introduction#imperative-programming)**
