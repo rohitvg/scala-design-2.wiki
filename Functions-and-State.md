@@ -15,7 +15,8 @@ f(v1, ..., vn)
 [v1/x1, ..., vn/xn] B   // v/x means v is replaced by x in the functionbody B
 ```
 
-For example: Say you have the following two functions iterate and square:
+### Example
+Say you have the following two functions iterate and square:
 ```scala
 def iterate(n: Int, f: Int => Int, x: Int) = {
     if (n == 0) x else iterate(n-1, f, f(x))
@@ -28,5 +29,8 @@ def square(x: Int) = x * x
 → iterate(0, square, 3 * 3)
 → iterate(0, square, 9)
 → if (0 == 0) 9 else iterate(0-1, square, square(9))  // recursion
-→ 9
+→ 9  // returned
 ```
+
+### Observation
+Rewriting can be done anywhere in a term, and all rewritings which terminate lead to the same solution. This is an important result of the λ-calculus, the theory behind functional programming.
