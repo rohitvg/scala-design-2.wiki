@@ -105,4 +105,6 @@ class BankAccountProxy(ba: BankAccount) {
 ```
 This does not have any `var`, but it is still **stateful** since it depends in the history of the BankAccount.
 
+***
 
+> Here we are transitioning from **pure functional programming** to **[imperative programming](https://github.com/rohitvg/scala-principles-1/wiki/Programming-Paradigms-and-Introduction#imperative-programming)**
