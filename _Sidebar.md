@@ -15,3 +15,5 @@
 
 **Week 3**
 
+*[Functions and State](https://github.com/rohitvg/scala-design-2/wiki/Functions-and-State)
+
