@@ -8,9 +8,9 @@ A digital circuit is composed of wires and of functional components. Wires trans
 
 * We represent signals using booleans true and false.
 * The base components (gates) are:
-  * The Inverter, whose output is the inverse of its input.
-  * The AND Gate, whose output is the conjunction of its inputs.
-  * The OR Gate, whose output is the disjunction of its inputs.
+  * The **Inverter**, whose output is the inverse of its input.
+  * The **AND Gate**, whose output is the conjunction of its inputs.
+  * The **OR Gate**, whose output is the disjunction of its inputs.
 
 Other components can be constructed by combining the base components. The components have a reaction time (or delay), i.e. their outputs don’t change immediately after a change to their inputs.
 
