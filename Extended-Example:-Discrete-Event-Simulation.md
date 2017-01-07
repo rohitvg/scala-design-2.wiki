@@ -93,4 +93,79 @@ So this is the base-trait that we will implement in order to implement the Gates
 
 ### Wire
 
+A `Wire` should support three basic operations:
 
+1. `getSignal: Boolean` - returns the value of the signal transported by the wire at the current simulated time. 
+1. `setSignal(sig: Boolean): Unit` - modifies the value of the signal transported by the wire
+1. `addAction(a: Action): Unit` - attaches the specified procedure to the *actions* of the wire. When the signal of a wire changes, certain things should happen. The things that should happen can be "installed" with a call to `addAction`
+
+```scala
+class Wire {
+    private var sigVal = false // value of the current signal, returned using getSignal()
+    private var actions: List[Action] = List()
+    def getSignal: Boolean = sigVal
+    def setSignal(s: Boolean): Unit =
+        if (s != sigVal) {
+            sigVal = s
+            actions foreach(_())
+        }
+    def addAction(a: Action): Unit = {
+        actions = a :: actions
+        a()
+    }
+}
+```
+
+**Note:** To get the simulation off the ground, once we add an action we need to immediately perform it a first time, otherwise the simulation will rest in an inert state forever. 
+
+### The state of a wire
+
+State for a wire is modeled by two variables:
+* `sigVal` - represents the current value of the signal
+* `actions` - represents the actions currently attached to the wire
+
+### The inverter
+
+We implement the inverter by installing an action on its input wire. That way, that action would be performed each time the input wire changes. The action would produce the inverse of the input signal after a delay of `InverterDelay` units of simulated time.
+
+```scala
+def inverter(input: Wire, output: Wire): Unit = {
+    def invertAction(): Unit = {
+        val inputSig = input.getSignal
+        afterDelay(InverterDelay) { output setSignal !inputSig }
+    }
+    input addAction invertAction
+}
+```
+
+### The AND gate
+
+The action of the and gate produces and AND of input signals on the output wire. This happens after a delay of `AndGateDelay` units of simulated time.
+
+```scala
+def andGate(in1: Wire, in2: Wire, output: Wire): Unit = {
+    def andAction(): Unit = {
+        val in1Sig = in1.getSignal
+        val in2sig = in2.getSignal
+        afterDelay(andGateDelay) { output setSignal (in1Sig & in2Sig) }
+    }
+    in1 addAction andAction
+    in2 addAction andAction
+}
+```
+
+###The OR gate
+
+Similar to the AND gate.
+
+```scala
+def orGate(in1: Wire, in2: Wire, output: Wire): Unit = {
+    def orAction(): Unit = {
+        val in1Sig = in1.getSignal
+        val in2sig = in2.getSignal
+        afterDelay(orGateDelay) { output setSignal (in1Sig | in2Sig) }
+    }
+    in1 addAction orAction
+    in2 addAction orAction
+}
+```
