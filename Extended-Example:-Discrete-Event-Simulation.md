@@ -1,6 +1,6 @@
 Here’s an example that shows how assignments and higher-order functions can be combined in interesting ways.
 
-## Digital circuit simulator.
+# Digital circuit simulator.
 
 Let’s start with a small description language for digital circuits. 
 
@@ -20,7 +20,8 @@ Here are the basic components and a **Half-Adder** circuit created using those:
 
 Here is a **Full-Adder** using basic components and a half-adder:
 ![full_adder](https://github.com/rohitvg/scala-design-2/blob/master/resources/images/full_adder.png)
-### Scala Representation
+
+# Scala Representation
 
 Then, we describe the elements of a digital circuit using the following Scala classes and functions.
 
@@ -57,3 +58,32 @@ def fullAdder(a: Wire, b: Wire, cin: Wire, sum: Wire, cout: Wire): Unit = {
     orGate(c1, c2, cout)
 }
 ```
+
+# Implementation using API for Discrete Event Simulation
+
+Here we will see the implementation of this class and its functions that we used for representing the the digital circuits above. These implementations are based on a **simple API for discrete event simulation**.
+
+### Discrete Event Simulation
+
+A discrete event simulator performs actions, specified by the user at a given moment. An action is a function that doesn’t take any parameters and which returns Unit:
+```scala
+type Action = () => Unit
+```
+The `time` is simulated; it has nothing to with the actual time.
+
+### Simulation trait
+A concrete simulation happens inside an object that inherits from the trait `Simulation`, which has the following signature:
+```scala
+trait Simulation {
+    /** The current simulated time */
+    def currentTime: Int = ???
+
+    /** Registers an action ‘block‘ to perform after a given delay relative to the current time */
+    def afterDelay(delay: Int)(block: => Unit): Unit = ???
+
+    /** Performs the simulation until there are no actions waiting */
+    def run(): Unit = ???
+}
+```
+
+
