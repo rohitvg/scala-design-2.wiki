@@ -197,7 +197,7 @@ def afterDelay(delay: Int)(block => Unit): Unit = {
 }
 
 private def insert(ag: List[Event], item: Event) List[Event] = ag match {
-    case first :: rest if first.time <= item.time =>
+    case first :: rest if first.time <= item.time => // '<=' is 'less than or equal to'
         first :: insert(rest, item)
     case _ =>
         item :: ag
