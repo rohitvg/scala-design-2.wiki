@@ -35,8 +35,7 @@ def inverter(input: Wire, output: Wire): Unit
 def andGate(a1: Wire, a2: Wire, output: Wire): Unit
 def orGate(o1: Wire, o2: Wire, output: Wire): Unit
 
-// more complex components can be constructed using basic components
-For example, a half-adder can be defined as follows:
+// more complex components can be constructed using basic components: half-adder:
 def halfAdder(a: Wire, b: Wire, s: Wire, c: Wire): Unit = {
     val d = new Wire
     val e = new Wire
@@ -46,7 +45,7 @@ def halfAdder(a: Wire, b: Wire, s: Wire, c: Wire): Unit = {
     andGate(d, e, s)
 }
 
-// this half-adder can in turn be used to define a full adder:
+// this half-adder can in turn be used to define a full-adder:
 def fullAdder(a: Wire, b: Wire, cin: Wire, sum: Wire, cout: Wire): Unit = {
     val s = new Wire
     val c1 = new Wire
