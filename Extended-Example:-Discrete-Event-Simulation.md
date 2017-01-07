@@ -14,10 +14,12 @@ A digital circuit is composed of wires and of functional components. Wires trans
 
 Other components can be constructed by combining the base components. The components have a reaction time (or delay), i.e. their outputs don’t change immediately after a change to their inputs.
 
-Here are the basic components and a **Half-Added** circuit created using those:
+Here are the basic components and a **Half-Adder** circuit created using those:
 
 ![digital_crcuits](https://github.com/rohitvg/scala-design-2/blob/master/resources/images/digital_circuit.png)
 
+Here is a **Full-Adder** using basic components and a half-adder:
+![full_adder](https://github.com/rohitvg/scala-design-2/blob/master/resources/images/full_adder.png)
 ### Scala Representation
 
 Then, we describe the elements of a digital circuit using the following Scala classes and functions.
