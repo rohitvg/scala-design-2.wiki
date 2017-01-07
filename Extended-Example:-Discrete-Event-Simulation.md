@@ -65,9 +65,9 @@ Here we will see the implementation of this class and its functions that we used
 
 ### Discrete Event Simulation
 
-A discrete event simulator performs actions, specified by the user at a given moment. An action is a function that doesn’t take any parameters and which returns Unit:
+A discrete event simulator performs **actions**, specified by the user at a given moment. An action is a function that doesn’t take any parameters and which returns `Unit`:
 ```scala
-type Action = () => Unit
+type Action = (() => Unit)
 ```
 The `time` is simulated; it has nothing to with the actual time.
 
@@ -85,5 +85,12 @@ trait Simulation {
     def run(): Unit = ???
 }
 ```
+So this is the base-trait that we will implement in order to implement the Gates, Wire, etc.
+
+### Class Diagram
+
+![Class Diagram](https://github.com/rohitvg/scala-design-2/blob/master/resources/images/class_diagram.png)
+
+### Wire
 
 
