@@ -20,3 +20,6 @@
 * [Loops (for, while)](https://github.com/rohitvg/scala-design-2/wiki/Loops-(for,-while))
 * [Extended Example: Discrete Event Simulation](https://github.com/rohitvg/scala-design-2/wiki/Extended-Example:-Discrete-Event-Simulation)
 
+**Week 4**
+
+* [Event Handling: Observer Pattern](https://github.com/rohitvg/scala-design-2/wiki/Imperative-Event-Handling:-The-Observer-Pattern)
