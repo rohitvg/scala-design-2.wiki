@@ -72,3 +72,27 @@ class Consolidator(observed: List[BankAccount]) extends Subscriber {
 	def totalBalance = total
 }
 ```
+
+### The Good
+
+* Decouples views from state
+* Allows to have a varying number of views of a given state
+* Simple to set up
+
+### The Bad
+
+* Forces imperative style, since handlers are Unit-typed
+* Many moving parts that need to be co-ordinated
+* Concurrency makes things more complicated
+* Views are still tightly bound to one state; view update happens immediately
+
+To quantify (Adobe presentation from 2008):
+* 1/3rd of the code in Adobe’s desktop applications is devoted to event handling.
+* 1/2 of the bugs are found in this code
+
+## How to Improve?
+
+The rest of this course will explore different ways in which we can improve on the imperative view of reactive programming embodied in the observer pattern..
+* This week: Functional Reactive Programming.
+* Next two weeks: Abstracting over events and eventstreams with Futures and Observables.
+* Last three weeks: Handling concurrency with Actors.
