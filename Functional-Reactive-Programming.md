@@ -1,1 +1,116 @@
-Functional Reactive Programming
+### What is Functional Reactive Programming (FRP)
+
+Imperative reactive programming is about reacting to sequences of events that happen in time.
+Functional view: Take a sequence of events and aggregate it into a signal.
+* A signal is a value that changes over time.
+* It is represented as a function from time to the value domain.
+* Instead of propagating updates to mutable state, we define new signals in terms of existing ones.
+
+### Example: Computer Mouse Positoins
+
+This can be modelled in both Event-based and FRP approach:
+
+**Event-based view**: Whenever the mouse moves, an event is fired.
+```scala
+MouseMoved(toPos: Position)
+```
+Ths, the function is called whenever the state changes i.e. the mouse position changes.
+
+**FRP view**: A signal, which at any point in time represents the current mouse position.
+```scala
+mousePosition: Signal[Position]
+```
+This is a function of Position against time.
+
+We will introduce FRP by means of of a minimal class, `frp.Signal` whose implementation is explained at the end of this module. `frp.Signal` is modelled after Scala.react, which is described in the paper _"Deprecating the Observer Pattern"_.
+
+### Fundamental Signal Operations
+
+There are two fundamental operations over signals:
+1. Obtain the value of the signal at the current time. In our library this is expressed by () application.
+    ```scala
+    mousePosition() // the current mouse position
+    ```
+2. Define a signal in terms of other signals. In our library, this is expressed by the Signal constructor.
+    ```scala
+    def inReactangle(LL: Position, UR: Position): Signal[Boolean] = Signal {
+        val pos = mousePosition()
+        LL <= pos && pos <= UR
+    }
+    ```
+
+### Constant Signals
+The Signal(...) syntax can also be used to define a signal that has always the same value:
+```scala
+val sig = Signal(3) // the signal that is always 3.
+```
+
+### Time-Varying Signals
+How do we define a signal that varies in time?
+* We can use externally defined signals, such as `mousePosition` and map over them.
+* Or we can use a `Var`.
+
+### Variable Signals
+Values of type `Signal` are immutable.
+
+But our library also defines a subclass `Var` of `Signal` for signals that can be changed.
+`Var` provides an `update` operation, which allows to redefine the value of a signal from the current time on.
+```scala
+val sig = Var(3)
+sig.update(5) // From now on, sig returns 5 instead of 3.
+```
+
+### Aside: Update Syntax
+In Scala, calls to update can be written as assignments.
+For instance, for an array arr
+```scala
+arr(i) = 0
+```
+is translated to
+```
+arr.update(i, 0)
+```
+which calls an update method which can be thought of as follows:
+```scala
+class Array[T] {
+    def update(idx: Int, value: T): Unit
+    ...
+}
+```
+Generally, an indexed assignment like `f(E1, ..., En) = E` is translated to `f.update(E1, ..., En, E)`.
+
+This works also if `n = 0: f() = E` is shorthand for `f.update(E)`.
+
+Hence `sig.update(5)` can be abbreviated to `sig() = 5`
+
+### Signals and Variables
+Signals of type Var look a bit like mutable variables, where
+```scala
+sig()
+```
+is dereferencing, and
+```scala
+sig() = newValue
+```
+is update.
+
+But there’s a crucial difference: We can map over signals, which gives us a relation between two signals
+that is maintained automatically, at all future points in time. **No** such mechanism exists for mutable variables; we have to propagate all updates manually.
+
+### Example
+Repeat the `BankAccount` example of last section with signals. Add a signal `balance` to `BankAccount`s.
+Define a function `consolidated` which produces the sum of all balances of a given list of accounts.
+
+What savings were possible compared to the publish/subscribe implementation?
+
+### Signals and Variables (2)
+Note that there’s an important difference between the variable assignment
+```scala
+v = v + 1
+```
+and the signal update
+```scala
+s() = s() + 1
+```
+In the first case, the new value of `v` becomes the `_old+` value of v plus 1. In the second, we try define a signal `s` to be at all points in time one larger than itself. This obviously makes no sense!
+
