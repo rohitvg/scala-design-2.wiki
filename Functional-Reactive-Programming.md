@@ -27,6 +27,7 @@ We will introduce FRP by means of of a minimal class, `frp.Signal` whose impleme
 ### Fundamental Signal Operations
 
 There are two fundamental operations over signals:
+
 1. Obtain the value of the signal at the current time. In our library this is expressed by () application.
     ```scala
     mousePosition() // the current mouse position
