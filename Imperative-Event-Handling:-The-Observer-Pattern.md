@@ -47,7 +47,7 @@ class BankAccount {
 ```
 We make this `BankAccount` a publisher by making it extend our trait `Publisher`, and then call the `publish()` method wherever its state changes:
 ```scala
-class BankAccount {
+class BankAccount extends Publisher {
 	private var balance = 0
 	def currentBalance: Int = balance // <----------------------we add an getter/accessor to the access balance. We don't make balance public as then it would be writable from outside.
 	def deposit(amount: Int): Unit =
