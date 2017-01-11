@@ -23,3 +23,4 @@
 **Week 4**
 
 * [Event Handling: Observer Pattern](https://github.com/rohitvg/scala-design-2/wiki/Imperative-Event-Handling:-The-Observer-Pattern)
+* [Functional Reactive Programming](https://github.com/rohitvg/scala-design-2/wiki/Functional-Reactive-Programming)
