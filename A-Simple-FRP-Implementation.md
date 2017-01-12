@@ -15,7 +15,7 @@ object Signal {
 ```
 
 ### Summary: The Var API
-```
+```scala
 class Var[T](expr: => T) extends Signal[T](expr) {
     def update(expr: => T): Unit = ???
 }
