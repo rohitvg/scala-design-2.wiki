@@ -29,11 +29,10 @@ object Var {
 ```
 
 ### Implementation Idea
-Each signal maintains
-* its current value,
-* the current expression that defines the signal value,
-* a set of observers: the other signals that depend on its value.
-Then, if the signal changes, all observers need to be re-evaluated. 
+Each signal maintains 3 things:
+1. its current value,
+2. the expression that defines the signal value at the current time
+3. a set of observers: the other signals that depend on its value (if the signal changes, all observers need to be re-evaluated).
 
 ### Dependency Maintenance
 How do we record dependencies in observers?
