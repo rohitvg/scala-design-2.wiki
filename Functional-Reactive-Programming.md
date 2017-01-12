@@ -1,7 +1,7 @@
 ### What is Functional Reactive Programming (FRP)
 
 Imperative reactive programming is about reacting to sequences of events that happen in time.
-Functional view: Take a sequence of events and aggregate it into a signal.
+Functional view: Take a sequence of events and aggregate it into a signal (something that if its value is checked will give the state at the current time)
 * A signal is a value that changes over time.
 * It is represented as a function from time to the value domain.
 * Instead of propagating updates to mutable state, we define new signals in terms of existing ones.
