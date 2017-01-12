@@ -1,4 +1,4 @@
-We now develop a simple implementation of `Signals` and `Vars`, which together make up the basis of our approach to functional reactive programming.
+We now develop a simple implementation of `Signals` and `Vars`, that we used in the last lecture, which together make up the basis of our approach to functional reactive programming.
 
 The classes are assumed to be in a package `frp`.
 
