@@ -14,6 +14,7 @@ class Signal[T](expr: => T) {
 object Signal {
     def apply[T](expr: => T) = new Signal(expr)
 }
+// Having the companion object Signal with the apply() method allows us to use the syntax Signal(expr)
 ```
 
 ### Summary: The Var API
@@ -24,6 +25,7 @@ class Var[T](expr: => T) extends Signal[T](expr) {
 object Var {
     def apply[T](expr: => T) = new Var(expr)
 }
+// Having the companion object Var with the apply() method allows us to use the syntax Var(expr)
 ```
 
 ### Implementation Idea
