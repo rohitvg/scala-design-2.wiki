@@ -60,11 +60,11 @@ Values of type `Signal` are immutable.
 
 But our library also defines a subclass `Var` of `Signal` for signals that can be changed.
 `Var` provides an `update` operation, which allows to redefine the value of a signal from the current time on.
-> The implementations are done in the next lecture. For now, just note the fact that Var is a type to which we can assign a value and also call an `update()` method to update the assigned value.
 ```scala
 val sig = Var(3)
 sig.update(5) // From now on, sig returns 5 instead of 3.
 ```
+> The implementations are done in the next lecture. For now, just note the fact that Var is a type to which we can assign a value and also call an `update()` method to update the assigned value.
 
 ### Aside: Update Syntax
 In Scala, calls to update can be written as assignments.
