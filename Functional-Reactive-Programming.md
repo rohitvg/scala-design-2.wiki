@@ -6,9 +6,9 @@ Functional view: Take a sequence of events and aggregate it into a signal (somet
 * It is represented as a function from time to the value domain.
 * Instead of propagating updates to mutable state, we define new signals in terms of existing ones.
 
-### Example: Computer Mouse Positoins
+### Example: Computer Mouse Positions
 
-This can be modelled in both Event-based and FRP approach:
+This can be modeled in both Event-based and FRP approach:
 
 **Event-based view**: Whenever the mouse moves, an event is fired.
 ```scala
