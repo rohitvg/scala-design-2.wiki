@@ -29,10 +29,12 @@ We will introduce FRP by means of of a minimal class, `frp.Signal` whose impleme
 There are two fundamental operations over signals:
 
 1. Obtain the value of the signal at the current time. In our library this is expressed by () application.
+
     ```scala
     mousePosition() // the current mouse position
     ```
 2. Define a signal in terms of other signals. In our library, this is expressed by the Signal constructor.
+
     ```scala
     def inReactangle(LL: Position, UR: Position): Signal[Boolean] = Signal {
         val pos = mousePosition()
