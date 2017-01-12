@@ -67,7 +67,8 @@ sig.update(5) // From now on, sig returns 5 instead of 3.
 
 ### Aside: Update Syntax
 In Scala, calls to update can be written as assignments.
-For instance, for an array arr
+
+For instance, for an array arr when the call
 ```scala
 arr(i) = 0
 ```
@@ -82,7 +83,8 @@ class Array[T] {
     ...
 }
 ```
-Generally, an indexed assignment like `f(E1, ..., En) = E` is translated to `f.update(E1, ..., En, E)`.
+
+So in general, an indexed assignment like `f(E1, ..., En) = E` is translated to `f.update(E1, ..., En, E)`.
 
 This works also if `n = 0: f() = E` is shorthand for `f.update(E)`.
 
@@ -100,13 +102,79 @@ sig() = newValue
 is update.
 
 But there’s a crucial difference: We can map over signals, which gives us a relation between two signals
-that is maintained automatically, at all future points in time. **No** such mechanism exists for mutable variables; we have to propagate all updates manually.
+that is maintained automatically, at all future points in time. Where as for mutabele variables, **No** such mechanism exists; we have to propagate all updates manually.
 
+Eg.
+```scala
+/* Variables */
+a = 2
+b = 2 * a
+a = a + 1
+b = 2 * a // b is not automatically updated. Has to be done manually
+
+/* Signals */
+a() = 2
+b() = 2 * a()
+a() = 3 // b automatically updates.
+```
 ### Example
 Repeat the `BankAccount` example of last section with signals. Add a signal `balance` to `BankAccount`s.
 Define a function `consolidated` which produces the sum of all balances of a given list of accounts.
 
-What savings were possible compared to the publish/subscribe implementation?
+
+Our original `BankAccount` class:
+```scala
+class BankAccount {
+    private var balance = 0
+    def deposit(amount: Int): Unit = {
+        if (amount > 0) {
+            balance = balance + amount
+        }
+    }
+    def withdraw(amount: Int): Unit = {
+        if (0 < amount && amount <= balance) {
+            balance = balance - amount
+        } else throw new Error(”insufficient funds”)
+    }
+}
+```
+
+How do we convert the `BankAccount` class into a source of a `Signal`:
+
+```scala
+class BankAccount {
+	val balance = Var(0)  // <-----------------------------
+	def deposit(amount: Int): Unit = {
+		if (amount > 0) {
+			val b = balance()      // pull out the value of the signal <---------
+			balance() = b + amount // update the value of the signal <---------
+		}
+	}
+	def withdraw(amount: Int): Unit = {
+		if (0 < amount && amount <= balance) { 
+			val b = balance()      // pull out the value of the signal <---------
+			balance() = b - amount // update the value of the signal <---------
+			} else throw new Error(”insufficient funds”)
+		}
+	}
+}
+
+// Usage:
+object accounts {
+	def consolidated(accts: List[BankAccount]): Signal[Int] = Signal(accts.map(_.balance().sum))
+	val a = new BankAccount()
+	val b = new BankAccount()
+	val c = consolidated( List(a, b) )
+
+	c()              // > res0: Int = 0
+	a deposit 20
+	c()              // > res0: Int = 20
+	b deposit 30
+	c()              // > res0: Int = 50
+}
+```
+**Question**: What savings were possible compared to the publish/subscribe implementation?
+Solution using Signals is much shorter and cleaner as there are less state updates than in the Observer Pattern solution.
 
 ### Signals and Variables (2)
 Note that there’s an important difference between the variable assignment
@@ -115,7 +183,29 @@ v = v + 1
 ```
 and the signal update
 ```scala
-s() = s() + 1
+s() = s() + 1  // x
 ```
-In the first case, the new value of `v` becomes the `_old+` value of v plus 1. In the second, we try define a signal `s` to be at all points in time one larger than itself. This obviously makes no sense!
+In the first case, the new value of `v` becomes the `old value of v` plus `1`. 
 
+In the second, signal `s` there is no notion of **old value**. So the second expression obviously makes no sense!
+
+### Exercise:
+
+Consider the two code fragments below
+```scala
+// (1)
+val num = Var(1) 
+val twice = Signal(num() * 2) 
+num() = 2
+// (2) 
+var num = Var(1) 
+val twice = Signal(num() * 2) 
+num = Var(2)
+```
+Do they yield the same final value for twice()? Yes or No?
+
+NO:
+
+In the first case we have the `num` signal, which is constant 1. And the `twice` signal, which is constant 2. Then at some point, I change `num` to 2 and `twice` will consequently jump to 4. 
+
+In the second case we have `num` equals `Var(1)`. And `twice` is 2. But what I do now is I define a new signal, `num`, and assign it to the variable. So after this point here, `num` in fact is, points to a new signal that is has the value 2. Whereas the `twice` signal, in fact, would still depend on first signal, so it would stay 2 forever.
