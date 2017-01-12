@@ -31,14 +31,16 @@ There are two fundamental operations over signals:
 1. Obtain the value of the signal at the current time. In our library this is expressed by () application.
 
     ```scala
-    mousePosition() // the current mouse position
+    mousePosition() // the current mouse position - gives the value of the signal at the current time
     ```
 2. Define a signal in terms of other signals. In our library, this is expressed by the Signal constructor.
 
     ```scala
-    def inReactangle(LL: Position, UR: Position): Signal[Boolean] = Signal {
+    // Given a rectangle return if the mouse is inside the rectangle or not
+    // LL = lower left, UR = upper right
+    def inRectangle(LL: Position, UR: Position): Signal[Boolean] = Signal {
         val pos = mousePosition()
-        LL <= pos && pos <= UR
+        (LL <= pos) && (pos <= UR)
     }
     ```
 
