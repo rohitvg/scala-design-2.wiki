@@ -44,6 +44,9 @@ There are two fundamental operations over signals:
     }
     ```
 
+### Note
+The implementations are done in the next lecture. For now, just note the fact that `Signal` is a type to which we can assign a value by calling `apply()`. This represents a constant value Signal. `Var` is a type which extends `Signal` so we can also assign a value to it, but in addition we can also call an `update()` method to update the assigned value. Thus `Var` is variable-`Signal`
+
 ### Constant Signals
 The Signal(...) syntax can also be used to define a signal that has always the same value:
 ```scala
@@ -64,7 +67,6 @@ But our library also defines a subclass `Var` of `Signal` for signals that can b
 val sig = Var(3)
 sig.update(5) // From now on, sig returns 5 instead of 3.
 ```
-> The implementations are done in the next lecture. For now, just note the fact that Var is a type to which we can assign a value and also call an `update()` method to update the assigned value.
 
 ### Aside: Update Syntax
 In Scala, calls to update can be written as assignments.
