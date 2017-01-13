@@ -204,7 +204,7 @@ We have given a quick tour through functional reactive programming, with some us
 
 This is just a taster, there’s much more to be discovered in the field.
 
-In particular,** we only covered one particular style of FRP: Discrete signals changed by events**. Some variants of FRP also treat continuous signals. Values in these systems are often computed by sampling instead of event propagation.
+In particular,** we only covered one particular style of FRP: Discrete signals changed by events**. Some variants of FRP also treat continuous signals. Values in these systems are often computed by sampling (computed as needed instead of each possible time, with sufficient density) instead of event propagation.
 
 
 
