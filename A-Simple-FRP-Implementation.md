@@ -30,6 +30,7 @@ object Var {
 
 ### Implementation Idea
 Each signal maintains 3 things:
+
 1. its current value,
 2. the expression that defines the signal value at the current time
 3. a set of observers: the other signals that depend on its value (if the signal changes, all observers need to be re-evaluated).
@@ -39,7 +40,7 @@ How do we record dependencies in observers?
 * When evaluating a signal-valued expression, need to know which signal caller gets defined or updated by the expression.
 * If we know that, then executing a `sig()` means adding `caller` to the observers of `sig`.
 * When signal sig’s value changes, all previously observing signals are re-evaluated and the set `sig.observers` is cleared.
-* Re-evaluation will re-enter a calling signal caller in `sig.observer`s, as long as `caller`’s value still depends on `sig`.
+* Re-evaluation will re-enter a calling signal `caller` in `sig.observers`, as long as `caller`s value still depends on `sig`.
 
 ### Who’s Calling?
 How do we find out on whose behalf a signal expression is evaluated?
@@ -61,11 +62,11 @@ class StackableVariable[T](init: T) {
     }
 }
 ```
-You access it like this
+You use it like this
 ```scala
 val caller = new StackableVar(initialSig)
 caller.withValue(otherSig) { ... }
-... caller.value ...
+... caller.value ... // so while the other expression evaluates, the caller is already updated with otherSig and we can use caller.value to get the new value of caller.
 ```
 
 ### Set Up in Object Signal
@@ -73,9 +74,9 @@ We also evaluate signal expressions at the top-level when there is no other sign
 We use the "sentinel" object NoSignal as the caller for these expressions.
 Together:
 ```scala
-object NoSignal extends Signal[Nothing](???) { ... }
+object NoSignal extends Signal[Nothing](???) { ... } // to initialize the caller with an empty value
 object Signal {
-    val caller = new StackableVariable[Signal[_]](NoSignal)
+    val caller = new StackableVariable[Signal[_]](NoSignal) // Signal[_] means StackableVariable can take Signal of any value type
     def apply[T](expr: => T) = new Signal(expr)
 }
 ```
@@ -92,7 +93,7 @@ class Signal[T](expr: => T) {
     update(expr)
 
     protected def update(expr: => T): Unit = {
-        myExpr = () => expr
+        myExpr = ( () => expr ) // take the expr provided, and assign it to MyExpr
         computeValue()
     }
 
@@ -101,31 +102,34 @@ class Signal[T](expr: => T) {
     }
 
     def apply() = {
-        observers += caller.value
-        assert(!caller.value.observers.contains(this), ”cyclic signal definition”)
+        observers += caller.value // add the current caller to the set of observers
+        assert(!caller.value.observers.contains(this), "cyclic signal definition") // S() = S() + 1 i.e. signal which depends on itself cannot be observed.
         myValue
     }
 }
 ```
 
-**Questions**: The Signal class still lacks an essential part. Which is it?
+**Question**: The Signal class still lacks an essential part. Which is it?
 * Error handling
-* Reevaluating callers
+* Reevaluating callers 
 * Constructing observers
+--> Reevaluating Callers
 
 ### Reevaluating Callers
 A signal’s current value can change when
+
 * somebody calls an update operation on a Var, or
 * the value of a dependent signal changes
+
 Propagating requires a more refined implementation of `computeValue`: 
 ```scala
 protected def computeValue(): Unit = {
     val newValue = caller.withValue(this)(myExpr())
     if (myValue != newValue) {
-        myValue = newValue
-        val obs = observers
-        observers = Set()
-        obs.foreach(_.computeValue())
+        myValue = newValue            // assign the newValue to myValue
+        val obs = observers           // take the observers into a local value obs
+        observers = Set()             // clear the set of observers
+        obs.foreach(_.computeValue()) // do a compute value for each observer
     }
 }
 ```
@@ -142,7 +146,7 @@ object NoSignal extends Signal[Nothing](???) {
 Recall that Var is a Signal which can be updated by the client program. In fact, all necessary functionality is already present in class Signal; we just need to expose it:
 ```scala
 class Var[T](expr: => T) extends Signal[T](expr) {
-    override def update(expr: => T): Unit = super.update(expr)
+    override def update(expr: => T): Unit = super.update(expr) // re use the same implementation, and expose it publicly
 }
 object Var {
     def apply[T](expr: => T) = new Var(expr)
@@ -150,26 +154,27 @@ object Var {
 ```
 
 ### Discussion
-Our implementation of FRP is quite stunning in its simplicity. But you might argue that it is too simplistic.
-In particular, it makes use of the worst kind of state: global state.
+Our implementation of FRP is quite stunning in its simplicity. But you might argue that it is too simplistic. In particular, it makes use of the worst kind of state: global state.
 ```scala
 object Signal {
-    val caller = new StackableVariable[Signal[_]](NoSignal)
+    val caller = new StackableVariable[Signal[_]](NoSignal) // accessed by all
     ...
 }
 ```
-One immediate problem is: What happens if we try to evaluate several signal expressions in parallel?
-* The caller signal will become “garbled” by concurrent updates.
+One immediate problem is: What happens if we try to evaluate several signal expressions in parallel (in multiple threads, etc)?
+* The caller signal will become “garbled” by concurrent updates and may cause race conditions and unpredictable results.
 
 ### Thread-Local State
 One way to get around the problem of concurrent accesses to global state is to use synchronization.
+
 But this blocks threads, can be slow, and can lead to deadlocks.
 
-Another solution is to replace global state by thread-local state.
+Another solution is to replace global state by **thread-local state**.
 * Thread-local state means that each thread accesses a separate copy of a variable.
 * It is supported in Scala through class `scala.util.DynamicVariable`.
 
-### Using Thread-Local State
+**Using Thread-Local State**
+
 The API of `DynamicVariable` matches the one of `StackableVriable` So we can simply swap it into our `Signal` implementation:
 ```scala
 object Signal {
@@ -177,14 +182,16 @@ object Signal {
     ...
 }
 ```
-
-### Another Solution: Implicit Parameters
+**Disadvantages**
 
 Thread-local state still comes with a number of disadvantages:
+
 * Its imperative nature often produces hidden dependencies which are hard to manage.
 * Its implementation on the JDK involves a global hash table lookup, which can be a performance problem.
-* It does not play well in situations where threads are multiplexed between several tasks. 
+* It does not play well in situations where threads are multiplexed between several tasks.
 
+### Another Solution: Implicit Parameters
+ 
 A cleaner solution involves implicit parameters.
 
 * Instead of maintaining a thread-local variable, pass its current value into a signal expression as an implicit parameter.
@@ -197,9 +204,7 @@ We have given a quick tour through functional reactive programming, with some us
 
 This is just a taster, there’s much more to be discovered in the field.
 
-In particular, we only covered one particular style of FRP: Discrete signals changed by events. Some variants of FRP also treat continuous signals.
-
-Values in these systems are often computed by sampling instead of event propagation.
+In particular,** we only covered one particular style of FRP: Discrete signals changed by events**. Some variants of FRP also treat continuous signals. Values in these systems are often computed by sampling instead of event propagation.
 
 
 
