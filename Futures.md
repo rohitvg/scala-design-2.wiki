@@ -40,4 +40,21 @@ Here we can see that the functions are returning the `Future` type. So in `readF
 
 ## Combinators on Futures:
 
-## Composing Futures:
+## Sending Packets using Filters:
+```scala
+val socket = Socket()
+val packet: Future[Array[Byte]] = socket.readFromMemory()
+packet onComplete {
+    case Success(p) => {
+      val confirmation: Future[Array[Byte]] = socket.sendToEurope(p)
+    }
+    case Failure(t) ⇒ …
+}
+```
+This can be re-written better using `flatmap`:
+```scala
+val socket = Socket()
+val packet: Future[Array[Byte]] = socket.readFromMemory()
+val confirmation: Future[Array[Byte]] = packet.flatMap(p => socket.sendToEurope(p))
+```
+Never block on an `asynchronous` operation.
