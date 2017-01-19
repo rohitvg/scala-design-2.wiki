@@ -60,7 +60,7 @@ val confirmation: Future[Array[Byte]] = packet.flatMap(p => socket.sendToEurope(
 Never block on an `asynchronous` operation.
 
 ### Composing Futures
-
+Implementations, not written/copied here.
 
 ### Implementation of FlatMap on Futures
 
