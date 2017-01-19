@@ -58,3 +58,30 @@ val packet: Future[Array[Byte]] = socket.readFromMemory()
 val confirmation: Future[Array[Byte]] = packet.flatMap(p => socket.sendToEurope(p))
 ```
 Never block on an `asynchronous` operation.
+
+### Composing Futures
+
+
+### Implementation of FlatMap on Futures
+
+Let’s take a closer look at `flatMap`:
+```scala
+trait Future[T] {
+    def onComplete(callback: Try[T] => Unit) = ...
+    def flatMap[S](f: T => Future[S]): Future[S] = ???
+}
+```
+How can we implement `flatMap` in terms of `onComplete`?
+Below is a simplified implementation. In fact, that implementation is almost automatic; all we need to do is
+follow the types.
+```scala
+trait Future[T] { self =>
+  def flatMap[S](f: T => Future[S]): Future[S] = new Future[S] {
+    def onComplete(callback: Try[S] => Unit): Unit = self onComplete {
+      case Success(x) => f(x).onComplete(callback)
+      case Failure(e) => callback(Failure(e))
+    }
+  }
+} 
+```
+The actual implementation is somewhat more involved since it also has to handle thread scheduling.
