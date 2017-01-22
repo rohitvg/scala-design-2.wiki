@@ -1,7 +1,7 @@
 ## Recap on CBV and CBN
 
-Call-by-value: The expression is evaluated once and then the evaluated "value" is used thereafter whenever that expression is referenced.
-Call-by-name: The expression is evaluated every time it is referenced.
+* Call-by-value: The expression is evaluated once and then the evaluated "value" is used thereafter whenever that expression is referenced.
+* Call-by-name: The expression is evaluated every time it is referenced.
 
 
 ## Lazy Evaluation
