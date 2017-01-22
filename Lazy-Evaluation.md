@@ -31,7 +31,7 @@ what gets printed as a side effect of evaluating `expr`?
 
 **Solution**: 
 
-1. x is printed right away, as it is by value: `x`
+1. x is printed right away, as it is by value: `x` (even though it is or it is not referenced anywhere)
 1. z is printed as it is referenced: `z`
 1. y is printed as it is referenced: `y`
 1. x is already evaluated, so nothing is printed
