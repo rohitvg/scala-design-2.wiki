@@ -1,7 +1,9 @@
 ## Recap on CBV and CBN
 
-* Call-by-value: The expression is evaluated once and then the evaluated "value" is used thereafter whenever that expression is referenced.
-* Call-by-name: The expression is evaluated every time it is referenced.
+* **Call-by-value:** `val x = ...` The expression is evaluated once when it is declared irresepctive of if its referenced or not. If it is then that evaluated "value" is used thereafter whenever that expression is referenced.
+* **Lazy-evaluation:** `lazy val x = ...` The expression is evaluated only when its referenced for the first time. For all later times that x is referenced, the same value is used.
+* **Call-by-name:** ``def foo = ...`` The expression is evaluated every time it is referenced.
+
 
 
 ## Lazy Evaluation
@@ -53,8 +55,3 @@ Finally: `xzyz`
 ### Lazy vals and Streams
 
 In the implementation of `Stream` in Scala, the `tail` is implemented as a `lazy val` so that it is evaluated once when it is referenced, and then re-used everytime it is referenced again.
-
-
-
-
-
