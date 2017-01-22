@@ -23,7 +23,7 @@ def expr = {
     val x = { print(”x”); 1 }
     lazy val y = { print(”y”); 2 }
     def z = { print(”z”); 3 }
-    z + y + x + z + y + x
+    z + y + x + z + y + x // last line
 }
 expr
 ```
@@ -31,9 +31,10 @@ what gets printed as a side effect of evaluating `expr`?
 
 **Solution**: 
 
-1. x is printed right away, as it is by value: `x` (even though it is or it is not referenced anywhere)
+1. x is printed right away, as it is by value: `x` (even before the last line comes into play)
+Now we start with the last line i.e. `z + y + x + z + y + x`
 1. z is printed as it is referenced: `z`
-1. y is printed as it is referenced: `y`
+1. y is printed as it is now referenced referenced: `y`
 1. x is already evaluated, so nothing is printed
 1. z is printed again as it is reevaluated on every reference: `z`
 1. y is already referenced once, so nothing is printed
