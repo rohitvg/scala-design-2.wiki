@@ -1,4 +1,12 @@
-Laziness means do things as late as possible, and never do them twice.
+## Recap on CBV and CBN
+
+Call-by-value: The expression is evaluated once and then the evaluated "value" is used thereafter whenever that expression is referenced.
+Call-by-name: The expression is evaluated every time it is referenced.
+
+
+## Lazy Evaluation
+
+Laziness means **do things as late as possible, and never do them twice**.
 
 Streams solve the problem of unnecessary computations by not computing the tail of the stream unless required. But suffers from a serious potential performance problem: If `tail` is called several times, the corresponding stream will be recomputed each time.
 
