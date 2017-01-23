@@ -1,10 +1,6 @@
 ## Recap on CBV and CBN
 
-* **Call-by-value:** `val x = ...` The expression is evaluated once when it is declared irresepctive of if its referenced or not. If it is then that evaluated "value" is used thereafter whenever that expression is referenced.
-* **Lazy-evaluation:** `lazy val x = ...` The expression is evaluated only when its referenced for the first time. For all later times that x is referenced, the same value is used.
-* **Call-by-name:** ``def foo = ...`` The expression is evaluated every time it is referenced.
-
-
+https://github.com/rohitvg/scala-principles-1/wiki/Substition%20Model%20(CBV,%20CBN)%20and%20Tail%20Recursion#brief-explanation
 
 ## Lazy Evaluation
 
